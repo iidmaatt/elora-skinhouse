@@ -42,3 +42,66 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     revealObserver.observe(element);
   });
 }
+
+
+const progressBar = document.querySelector(".scroll-progress span");
+let progressTicking = false;
+
+function updateScrollProgress() {
+  if (!progressBar) return;
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+  progressBar.style.transform = `scaleX(${progress})`;
+  progressTicking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!progressTicking) {
+    window.requestAnimationFrame(updateScrollProgress);
+    progressTicking = true;
+  }
+}, { passive: true });
+updateScrollProgress();
+
+const heroArt = document.querySelector(".hero-art");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (heroArt && finePointer && !reducedMotion) {
+  heroArt.addEventListener("pointermove", (event) => {
+    const bounds = heroArt.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+    heroArt.style.setProperty("--pointer-x", `${x}%`);
+    heroArt.style.setProperty("--pointer-y", `${y}%`);
+  });
+
+  heroArt.addEventListener("pointerleave", () => {
+    heroArt.style.setProperty("--pointer-x", "50%");
+    heroArt.style.setProperty("--pointer-y", "50%");
+  });
+}
+
+const interludeImage = document.querySelector(".image-interlude img");
+let parallaxTicking = false;
+
+function updateImageParallax() {
+  if (!interludeImage || reducedMotion) return;
+  const section = interludeImage.closest(".image-interlude");
+  const bounds = section.getBoundingClientRect();
+  const travel = window.innerHeight + bounds.height;
+  const progress = (window.innerHeight - bounds.top) / travel;
+  const offset = (progress - 0.5) * 46;
+  interludeImage.style.transform = `translateY(${offset}px) scale(1.04)`;
+  parallaxTicking = false;
+}
+
+if (interludeImage && !reducedMotion) {
+  window.addEventListener("scroll", () => {
+    if (!parallaxTicking) {
+      window.requestAnimationFrame(updateImageParallax);
+      parallaxTicking = true;
+    }
+  }, { passive: true });
+  updateImageParallax();
+}
