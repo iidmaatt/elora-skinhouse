@@ -105,3 +105,32 @@ if (interludeImage && !reducedMotion) {
   }, { passive: true });
   updateImageParallax();
 }
+
+
+// Product formula panels
+document.querySelectorAll(".product-details-toggle").forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!panel) return;
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    panel.hidden = isOpen;
+    toggle.querySelector("span").textContent = isOpen ? "Discover the formula" : "Close details";
+    toggle.closest(".product-card")?.classList.toggle("is-open", !isOpen);
+  });
+});
+
+// Give the ritual a quiet sense of progression as each step reaches view.
+const ritualSteps = document.querySelectorAll(".ritual-step");
+if ("IntersectionObserver" in window && ritualSteps.length && !reducedMotion) {
+  const ritualObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        ritualSteps.forEach((step) => step.classList.toggle("is-active", step === entry.target));
+      }
+    });
+  }, { rootMargin: "-38% 0px -38% 0px", threshold: 0 });
+  ritualSteps.forEach((step) => ritualObserver.observe(step));
+} else if (ritualSteps.length) {
+  ritualSteps[0].classList.add("is-active");
+}
