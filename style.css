@@ -256,3 +256,56 @@ h1 em, h2 em { font-weight: 400; color: #718674; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal-ready .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Editorial product details */
+.product-card { min-width: 0; }
+.product-image { isolation: isolate; }
+.product-image::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(28, 39, 31, .12), transparent 28%, transparent 72%, rgba(28, 39, 31, .08));
+  opacity: .7; transition: opacity .6s ease;
+}
+.product-image:hover::after { opacity: .35; }
+.product-number { z-index: 1; padding: 9px 11px; background: rgba(38, 56, 46, .28); backdrop-filter: blur(9px); }
+.product-arrow { z-index: 1; }
+.product-meta { padding-top: 23px; }
+.product-meta h3 { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -.025em; }
+.product-meta p { font-size: 10px; line-height: 1.7; }
+.product-details-toggle {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  margin-top: 21px; padding: 13px 0; border: 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); background: transparent; color: var(--ink);
+  text-align: left; cursor: pointer; font: 600 8px var(--sans); letter-spacing: .16em;
+  text-transform: uppercase; transition: color .25s ease, border-color .25s ease;
+}
+.product-details-toggle:hover { color: #718674; border-color: #9eac9a; }
+.details-icon {
+  display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid var(--line);
+  border-radius: 50%; font: 16px var(--sans); transition: transform .35s ease, background .35s ease, color .35s ease;
+}
+.product-details-toggle[aria-expanded="true"] .details-icon { transform: rotate(45deg); background: var(--olive); color: var(--ivory); }
+.product-details { padding: 19px 0 5px; }
+.product-details[hidden] { display: none; }
+.product-details p:not(.detail-kicker) { max-width: 390px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.9; }
+.detail-kicker { margin: 0 0 9px; color: #718674; font-size: 8px; letter-spacing: .17em; }
+.detail-notes { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+.detail-notes span { padding: 7px 9px; background: var(--paper); color: #687768; font-size: 7px; letter-spacing: .11em; }
+.product-card.is-open .product-details { animation: detail-reveal .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes detail-reveal { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* The ritual responds as each step enters the reading space */
+.ritual-step { position: relative; transition: padding .4s ease, background .4s ease; }
+.ritual-step::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: #829681; transform: scaleX(0); transform-origin: left; transition: transform .65s ease;
+}
+.ritual-step.is-active::before { transform: scaleX(1); }
+.ritual-step.is-active .step-number { color: var(--olive); }
+.ritual-step.is-active .step-symbol { transform: rotate(35deg) scale(1.12); color: #526e56; }
+.step-symbol { transition: transform .5s cubic-bezier(.2,.7,.2,1), color .35s ease; }
+
+@media (max-width: 520px) {
+  .product-meta { padding-top: 17px; }
+  .product-details-toggle { margin-top: 17px; }
+}
