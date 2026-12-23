@@ -67,6 +67,16 @@ const heroArt = document.querySelector(".hero-art");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+if (heroArt && "IntersectionObserver" in window && !reducedMotion) {
+  const heroAnimationObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      heroArt.classList.toggle("is-in-view", entry.isIntersecting);
+    });
+  }, { rootMargin: "100px 0px" });
+  heroAnimationObserver.observe(heroArt);
+}
+
+
 if (heroArt && finePointer && !reducedMotion) {
   heroArt.addEventListener("pointermove", (event) => {
     const bounds = heroArt.getBoundingClientRect();
@@ -81,31 +91,6 @@ if (heroArt && finePointer && !reducedMotion) {
     heroArt.style.setProperty("--pointer-y", "50%");
   });
 }
-
-const interludeImage = document.querySelector(".image-interlude img");
-let parallaxTicking = false;
-
-function updateImageParallax() {
-  if (!interludeImage || reducedMotion) return;
-  const section = interludeImage.closest(".image-interlude");
-  const bounds = section.getBoundingClientRect();
-  const travel = window.innerHeight + bounds.height;
-  const progress = (window.innerHeight - bounds.top) / travel;
-  const offset = (progress - 0.5) * 46;
-  interludeImage.style.transform = `translateY(${offset}px) scale(1.04)`;
-  parallaxTicking = false;
-}
-
-if (interludeImage && !reducedMotion) {
-  window.addEventListener("scroll", () => {
-    if (!parallaxTicking) {
-      window.requestAnimationFrame(updateImageParallax);
-      parallaxTicking = true;
-    }
-  }, { passive: true });
-  updateImageParallax();
-}
-
 
 // Product formula panels
 document.querySelectorAll(".product-details-toggle").forEach((toggle) => {
