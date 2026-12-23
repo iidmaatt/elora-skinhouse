@@ -64,9 +64,13 @@ h1 em, h2 em { font-weight: 400; color: #718674; }
 
 .hero-art { --pointer-x: 50%; --pointer-y: 50%; position: relative; min-height: 550px; height: 100%; display: grid; place-items: center; isolation: isolate; }
 .hero-art::before { content: ""; position: absolute; z-index: -1; inset: 5%; background: radial-gradient(280px circle at var(--pointer-x) var(--pointer-y), rgba(151, 177, 148, .22), transparent 72%); opacity: .9; transition: opacity .4s ease; pointer-events: none; }
-.hero-orbit-one { animation: orbit-drift 24s linear infinite; }
-.hero-orbit-two { animation: orbit-drift 32s linear infinite reverse; }
+.hero-orbit-one { animation: orbit-drift 24s linear infinite; animation-play-state: paused; }
+.hero-orbit-two { animation: orbit-drift 32s linear infinite reverse; animation-play-state: paused; }
 @keyframes orbit-drift { to { rotate: 360deg; } }
+.hero-art.is-in-view .hero-orbit-one,
+.hero-art.is-in-view .hero-orbit-two,
+.hero-art.is-in-view .floating-serum,
+.hero-art.is-in-view::after { animation-play-state: running; }
 .hero-glow { position: absolute; width: min(75%, 510px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(214, 199, 173, .64) 0%, rgba(226, 216, 199, .3) 42%, rgba(243, 240, 233, 0) 72%); z-index: -2; }
 .hero-art::after {
   content: "";
@@ -81,9 +85,10 @@ h1 em, h2 em { font-weight: 400; color: #718674; }
   filter: blur(25px);
   transform: translateX(-50%) scale(.96);
   animation: serum-aura 6.5s ease-in-out infinite;
+  animation-play-state: paused;
   pointer-events: none;
 }
-.floating-serum { position: relative; z-index: 2; width: min(76%, 430px); max-height: 590px; object-fit: contain; filter: drop-shadow(0 24px 23px rgba(38, 56, 44, .2)) drop-shadow(0 0 20px rgba(126, 158, 125, .2)); animation: float-serum 6.5s ease-in-out infinite; will-change: transform, filter; }
+.floating-serum { position: relative; z-index: 2; width: min(76%, 430px); max-height: 590px; object-fit: contain; filter: drop-shadow(0 24px 23px rgba(38, 56, 44, .2)) drop-shadow(0 0 20px rgba(126, 158, 125, .2)); animation: float-serum 6.5s ease-in-out infinite; animation-play-state: paused; }
 @keyframes float-serum { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-17px) rotate(1deg); } }
 @keyframes serum-aura {
   0%, 100% { opacity: .82; transform: translateX(-50%) scale(.96); }
@@ -108,7 +113,7 @@ h1 em, h2 em { font-weight: 400; color: #718674; }
 
 .image-interlude { height: clamp(300px, 48vw, 610px); position: relative; overflow: hidden; background: var(--paper); }
 .image-interlude::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(25, 27, 22, .28), transparent 38%); pointer-events: none; }
-.image-interlude img { width: 100%; height: 112%; position: absolute; top: -6%; left: 0; object-fit: cover; object-position: center 85%; will-change: transform; }
+.image-interlude img { width: 100%; height: 112%; position: absolute; top: -6%; left: 0; object-fit: cover; object-position: center 85%; }
 .image-interlude-label { position: absolute; z-index: 1; bottom: 25px; left: var(--page-gutter); right: var(--page-gutter); display: flex; justify-content: space-between; color: white; font-size: 8px; letter-spacing: .18em; }
 
 .collection { padding-top: 145px; padding-bottom: 145px; }
