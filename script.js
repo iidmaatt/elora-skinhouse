@@ -120,17 +120,36 @@ document.querySelectorAll(".product-details-toggle").forEach((toggle) => {
   });
 });
 
-// Give the ritual a quiet sense of progression as each step reaches view.
 const ritualSteps = document.querySelectorAll(".ritual-step");
+
+
+// Scroll-led ritual: the pinned image changes with the active step.
+const ritualVisuals = document.querySelectorAll(".ritual-image");
+const ritualCaptionIndex = document.querySelector(".ritual-visual-index");
+const ritualCaptionName = document.querySelector(".ritual-visual-name");
+const ritualNames = { reset: "THE RESET", treat: "THE TREAT", nourish: "THE NOURISH" };
+const ritualNumbers = { reset: "01 / 03", treat: "02 / 03", nourish: "03 / 03" };
+
+function activateRitualStep(step) {
+  const name = step.dataset.ritualStep;
+  if (!name) return;
+  document.querySelectorAll(".ritual-step").forEach((item) => {
+    item.classList.toggle("is-active", item === step);
+  });
+  ritualVisuals.forEach((visual) => {
+    visual.classList.toggle("is-active", visual.dataset.ritualVisual === name);
+  });
+  if (ritualCaptionIndex) ritualCaptionIndex.textContent = ritualNumbers[name];
+  if (ritualCaptionName) ritualCaptionName.textContent = ritualNames[name];
+}
+
 if ("IntersectionObserver" in window && ritualSteps.length && !reducedMotion) {
   const ritualObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        ritualSteps.forEach((step) => step.classList.toggle("is-active", step === entry.target));
-      }
+      if (entry.isIntersecting) activateRitualStep(entry.target);
     });
-  }, { rootMargin: "-38% 0px -38% 0px", threshold: 0 });
+  }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
   ritualSteps.forEach((step) => ritualObserver.observe(step));
 } else if (ritualSteps.length) {
-  ritualSteps[0].classList.add("is-active");
+  activateRitualStep(ritualSteps[0]);
 }
