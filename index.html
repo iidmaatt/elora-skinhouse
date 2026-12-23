@@ -141,27 +141,41 @@
     </section>
 
     <section class="ritual section-pad" id="ritual">
-      <div class="ritual-heading">
-        <p class="eyebrow">A MOMENT, JUST FOR YOU</p>
-        <h2>Make room for<br><em>your ritual.</em></h2>
-        <p>Three simple moments. A little care, every day.</p>
+      <div class="ritual-showcase">
+        <div class="ritual-heading">
+          <p class="eyebrow">A MOMENT, JUST FOR YOU</p>
+          <h2>Make room for<br><em>your ritual.</em></h2>
+          <p>Three simple moments. A little care, every day.</p>
+        </div>
+        <div class="ritual-visual" aria-live="polite">
+          <img class="ritual-image is-active" data-ritual-visual="reset" src="elora-productuse.jpg" alt="A quiet moment in a daily skincare routine" loading="lazy">
+          <img class="ritual-image" data-ritual-visual="treat" src="eloraserum.jpg" alt="The Elora Daily Serum" loading="lazy">
+          <img class="ritual-image" data-ritual-visual="nourish" src="elorafacecream.jpg" alt="The Elora Comfort Cream" loading="lazy">
+          <div class="ritual-image-shade"></div>
+          <div class="ritual-visual-caption">
+            <span class="ritual-visual-index">01 / 03</span>
+            <span class="ritual-visual-name">THE RESET</span>
+          </div>
+          <span class="ritual-visual-mark" aria-hidden="true">E.</span>
+        </div>
       </div>
       <div class="ritual-steps">
-        <article class="ritual-step">
+        <article class="ritual-step is-active" data-ritual-step="reset">
           <span class="step-number">01</span>
-          <div><h3>Reset</h3><p>Begin with a clean canvas. Take a breath and let the day slow down.</p></div>
+          <div><p class="step-kicker">BEGIN WITH A BREATH</p><h3>Reset</h3><p>Begin with a clean canvas. Take a breath and let the day slow down.</p></div>
           <span class="step-symbol" aria-hidden="true">○</span>
         </article>
-        <article class="ritual-step">
+        <article class="ritual-step" data-ritual-step="treat">
           <span class="step-number">02</span>
-          <div><h3>Treat</h3><p>Give your skin a moment of focused care with a lightweight serum.</p></div>
+          <div><p class="step-kicker">A LITTLE EXTRA CARE</p><h3>Treat</h3><p>Give your skin a moment of focused care with a lightweight serum.</p></div>
           <span class="step-symbol" aria-hidden="true">✳</span>
         </article>
-        <article class="ritual-step">
+        <article class="ritual-step" data-ritual-step="nourish">
           <span class="step-number">03</span>
-          <div><h3>Nourish</h3><p>Finish with comfort. Keep it simple, and make it yours.</p></div>
+          <div><p class="step-kicker">FINISH IN COMFORT</p><h3>Nourish</h3><p>Finish with comfort. Keep it simple, and make it yours.</p></div>
           <span class="step-symbol" aria-hidden="true">⌒</span>
         </article>
+        <p class="ritual-footnote">LESS, BUT WITH INTENTION.</p>
       </div>
     </section>
 
