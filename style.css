@@ -395,6 +395,6 @@ h1 em, h2 em { font-weight: 400; color: #718674; }
 @media (min-width: 801px) {
   .product-card-one .product-image img { object-position: center 90%; }
   .product-card-two .product-image img { object-position: center 70%; }
-  .ritual-image[data-ritual-visual="treat"] { object-position: center 65%; }
-  .ritual-image[data-ritual-visual="nourish"] { object-position: center 20%; }
+  .ritual-image[data-ritual-visual="treat"] { object-position: center 60%; }
+  .ritual-image[data-ritual-visual="nourish"] { object-position: center 30%; }
 }
