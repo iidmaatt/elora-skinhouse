@@ -390,3 +390,11 @@ h1 em, h2 em { font-weight: 400; color: #718674; }
 @media (prefers-reduced-motion: reduce) {
   .ritual-image { transform: none; }
 }
+
+/* Desktop image framing adjustments */
+@media (min-width: 801px) {
+  .product-card-one .product-image img { object-position: center 72%; }
+  .product-card-two .product-image img { object-position: center 56%; }
+  .ritual-image[data-ritual-visual="treat"] { object-position: center 76%; }
+  .ritual-image[data-ritual-visual="nourish"] { object-position: center 73%; }
+}
