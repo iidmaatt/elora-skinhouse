@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ed">
+  <meta name="description" content="Review your ELORA Skin House selection.">
+  <title>Your Bag | ELORA Skin House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="cart.css">
+  <script src="cart.js" defer></script>
+</head>
+<body class="shop-page cart-page">
+  <div class="announcement-bar">A LITTLE MORE CARE. A LITTLE LESS NOISE.</div>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="index.html" aria-label="Elora home">elora<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="shop-navigation"><span></span><span></span></button>
+    <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
+      <a href="index.html">Our world</a><a href="shop.html">Shop</a><a href="index.html#philosophy">Our philosophy</a>
+    </nav>
+    <a class="header-link bag-link" href="cart.html" aria-current="page">YOUR BAG <span class="bag-count" aria-live="polite">0</span></a>
+  </header>
+  <main>
+    <section class="cart-intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOUR ELORA SELECTION</p>
+      <h1>Your bag<span>.</span></h1>
+      <p>A few thoughtful essentials, gathered in one place.</p>
+    </section>
+    <section class="cart-layout" aria-label="Shopping bag">
+      <div class="cart-items-column">
+        <div class="cart-column-heading"><span>PRODUCT</span><span>QUANTITY</span><span>TOTAL</span></div>
+        <div id="cart-items" aria-live="polite"></div>
+        <a class="cart-continue-link" href="shop.html">← CONTINUE SHOPPING</a>
+      </div>
+      <aside class="cart-summary">
+        <p class="eyebrow">YOUR ORDER</p>
+        <h2>Order summary</h2>
+        <div class="cart-summary-line"><span>Subtotal</span><strong id="cart-subtotal">€0.00</strong></div>
+        <div class="cart-summary-line"><span>Shipping</span><span>Calculated later</span></div>
+        <div class="cart-summary-total"><span>Estimated total</span><strong id="cart-total">€0.00</strong></div>
+        <p class="cart-demo-disclaimer">This is a demonstration store. No payment will be taken and no real order will be placed.</p>
+        <a class="button button-dark cart-checkout-link" id="checkout-link" href="checkout.html">CONTINUE TO CHECKOUT <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="index.html">elora<span>.</span></a>
+    <p>Thoughtful skincare for the everyday.</p>
+    <div class="footer-links"><a href="index.html">Our world</a><a href="shop.html">Shop</a><a href="index.html#philosophy">Philosophy</a></div>
+    <span class="copyright">© <span id="year">2026</span> ELORA SKIN HOUSE</span>
+    <span class="footer-credit">A CONCEPT BY YAERN</span>
+  </footer>
+</body>
+</html>
