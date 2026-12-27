@@ -38,3 +38,20 @@
 .checkout-summary-note{margin:8px 0 0;color:var(--muted);font-size:8px;line-height:1.8}
 @media(max-width:850px){.checkout-layout{grid-template-columns:1fr;gap:45px}.checkout-summary{position:static;grid-row:1}}
 @media(max-width:560px){.checkout-intro{padding:72px var(--page-gutter) 45px}.checkout-layout{padding-top:45px;padding-bottom:85px}.checkout-form-section h2,.checkout-summary h2{font-size:30px}.checkout-fields.two-columns{grid-template-columns:1fr}.checkout-fields .field-full{grid-column:auto}.checkout-summary{padding:22px}.checkout-item{grid-template-columns:58px minmax(0,1fr) auto}.checkout-item img{width:58px;height:68px}}
+
+
+/* Clear, inline checkout validation */
+.checkout-fields input[aria-invalid="true"],
+.checkout-fields select[aria-invalid="true"]{
+  border-color:#b65345;
+  box-shadow:0 0 0 1px rgba(182,83,69,.12);
+  background:#fffaf8;
+}
+.checkout-fields label.has-error{color:#a3483c}
+.checkout-fields .field-error{
+  color:#a3483c;
+  font-size:8px;
+  font-weight:500;
+  letter-spacing:0;
+  line-height:1.5;
+}
