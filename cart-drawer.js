@@ -21,6 +21,8 @@
   drawer.setAttribute("aria-label", "Shopping bag");
   drawer.setAttribute("aria-modal", "true");
   drawer.setAttribute("role", "dialog");
+  drawer.setAttribute("aria-hidden", "true");
+  drawer.inert = true;
   drawer.innerHTML = `
     <div class="bag-drawer-head">
       <div><p class="bag-drawer-kicker">YOUR ELORA SELECTION</p><h2 class="bag-drawer-title">Your bag<span>.</span></h2></div>
@@ -93,17 +95,27 @@
     item.quantity = Math.max(1, Math.min(99, Number(item.quantity) + amount));
     saveCart(cart);
   }
+  let lastFocusedElement = null;
   function openDrawer() {
     renderItems(); updateCounts();
+    lastFocusedElement = document.activeElement;
     overlay.classList.add("is-open"); drawer.classList.add("is-open");
     document.body.classList.add("bag-is-open");
     overlay.setAttribute("aria-hidden", "false");
+    drawer.setAttribute("aria-hidden", "false");
+    drawer.inert = false;
     drawer.querySelector(".bag-drawer-close").focus();
   }
   function closeDrawer() {
+    if (!drawer.classList.contains("is-open")) return;
     overlay.classList.remove("is-open"); drawer.classList.remove("is-open");
     document.body.classList.remove("bag-is-open");
     overlay.setAttribute("aria-hidden", "true");
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.inert = true;
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    }
   }
   document.addEventListener("click", event => {
     const bagLink = event.target.closest(".bag-link");
@@ -112,7 +124,26 @@
   });
   drawer.querySelector(".bag-drawer-close").addEventListener("click", closeDrawer);
   overlay.addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", event => { if (event.key === "Escape") closeDrawer(); });
+  document.addEventListener("keydown", event => {
+    if (!drawer.classList.contains("is-open")) return;
+    if (event.key === "Escape") {
+      closeDrawer();
+      return;
+    }
+    if (event.key === "Tab") {
+      const focusable = [...drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
   document.addEventListener("elora:cart-updated", updateCounts);
   updateCounts();
 })();
