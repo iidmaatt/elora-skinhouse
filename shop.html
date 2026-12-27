@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ed">
+  <meta name="description" content="Explore the considered everyday skincare collection by ELORA Skin House.">
+  <title>Shop | ELORA Skin House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
+  <script src="shop.js" defer></script>
+</head>
+<body class="shop-page">
+  <div class="announcement-bar">A LITTLE MORE CARE. A LITTLE LESS NOISE.</div>
+
+  <header class="site-header" id="top">
+    <a class="wordmark" href="index.html" aria-label="Elora home">elora<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="shop-navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
+      <a href="index.html">Our world</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="index.html#philosophy">Our philosophy</a>
+    </nav>
+    <a class="header-link bag-link" href="cart.html">YOUR BAG <span class="bag-count" aria-live="polite">0</span></a>
+  </header>
+
+  <main>
+    <section class="shop-intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span> THE ELORA COLLECTION</p>
+      <h1>Everyday care,<br><em>considered.</em></h1>
+      <p class="shop-intro-copy">A small collection of thoughtful essentials. Made to bring a little more intention to the everyday.</p>
+      <div class="shop-intro-bottom"><span>THE EVERYDAY EDIT · Nº 001</span><span>THREE ESSENTIALS, ONE SIMPLE RITUAL</span></div>
+    </section>
+
+    <section class="shop-collection section-pad" aria-labelledby="collection-title">
+      <div class="shop-section-heading">
+        <div><p class="eyebrow">MEET YOUR NEW ESSENTIALS</p><h2 id="collection-title">The collection<span>.</span></h2></div>
+        <p>Thoughtful steps, easy to make your own.</p>
+      </div>
+
+      <div class="shop-grid">
+        <article class="shop-product">
+          <a class="shop-product-image cleanser-image" href="product.html?id=cleanser" aria-label="View The Gentle Cleanser">
+            <img src="elora-cleanser.png" alt="The Elora Gentle Cleanser" loading="lazy">
+            <span class="shop-product-index">01 / CLEANSE</span><span class="shop-product-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="shop-product-info">
+            <div><p class="product-category">THE FIRST STEP</p><h3>The Gentle Cleanser</h3><p class="product-description">A considered beginning to your everyday skincare ritual.</p></div>
+            <span class="product-price">€28.00</span>
+          </div>
+          <a class="product-view-link" href="product.html?id=cleanser">DISCOVER PRODUCT <span>↗</span></a>
+        </article>
+
+        <article class="shop-product">
+          <a class="shop-product-image serum-image" href="product.html?id=serum" aria-label="View The Daily Serum">
+            <img src="eloraserum.jpg" alt="The Elora Daily Serum" loading="lazy">
+            <span class="shop-product-index">02 / TREAT</span><span class="shop-product-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="shop-product-info">
+            <div><p class="product-category">A LITTLE EXTRA CARE</p><h3>The Daily Serum</h3><p class="product-description">A light, layerable daily step for a fresh-feeling routine.</p></div>
+            <span class="product-price">€42.00</span>
+          </div>
+          <a class="product-view-link" href="product.html?id=serum">DISCOVER PRODUCT <span>↗</span></a>
+        </article>
+
+        <article class="shop-product">
+          <a class="shop-product-image cream-image" href="product.html?id=cream" aria-label="View The Comfort Cream">
+            <img src="elorafacecream.jpg" alt="The Elora Comfort Cream" loading="lazy">
+            <span class="shop-product-index">03 / NOURISH</span><span class="shop-product-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="shop-product-info">
+            <div><p class="product-category">THE FINAL LAYER</p><h3>The Comfort Cream</h3><p class="product-description">A comforting finish to your everyday skincare routine.</p></div>
+            <span class="product-price">€36.00</span>
+          </div>
+          <a class="product-view-link" href="product.html?id=cream">DISCOVER PRODUCT <span>↗</span></a>
+        </article>
+      </div>
+      <p class="shop-footnote">A SMALL COLLECTION WITH A CLEAR PURPOSE.</p>
+    </section>
+
+    <section class="shop-note">
+      <p class="eyebrow">LESS, BUT WITH INTENTION</p>
+      <h2>Your routine.<br><em>Your own rhythm.</em></h2>
+      <a class="button button-light" href="index.html">Discover the Elora world <span aria-hidden="true">↗</span></a>
+      <span class="shop-note-mark">elora.</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="index.html">elora<span>.</span></a>
+    <p>Thoughtful skincare for the everyday.</p>
+    <div class="footer-links"><a href="index.html">Our world</a><a href="shop.html">Shop</a><a href="index.html#philosophy">Philosophy</a></div>
+    <span class="copyright">© <span id="year">2026</span> ELORA SKIN HOUSE</span>
+    <span class="footer-credit">A CONCEPT BY YAERN</span>
+  </footer>
+
+  <div class="shop-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
