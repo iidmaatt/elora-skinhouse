@@ -47,7 +47,7 @@
   }
   function change(id,delta){const cart=readCart();const item=cart.find(entry=>entry.id===id);if(!item)return;item.quantity=Math.max(1,Math.min(99,Number(item.quantity)+delta));saveCart(cart);}
   const menuToggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
-  if(menuToggle&&nav){menuToggle.addEventListener("click",()=>{const open=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!open));menuToggle.setAttribute("aria-label",open?"Open navigation":"Close navigation");nav.classList.toggle("is-open",!open);});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{menuToggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");}));}
+  if(menuToggle&&nav){menuToggle.addEventListener("click",()=>{const open=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!open));menuToggle.setAttribute("aria-label",open?"Open navigation":"Close navigation");nav.classList.toggle("is-open",!open);});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation");nav.classList.remove("is-open");}));}
   const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
   render();
 })();
