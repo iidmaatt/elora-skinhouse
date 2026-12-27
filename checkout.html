@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ed">
+  <meta name="description" content="Complete your ELORA Skin House demo checkout.">
+  <title>Checkout | ELORA Skin House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="checkout.css">
+  <script src="checkout.js" defer></script>
+</head>
+<body class="shop-page checkout-page">
+  <div class="announcement-bar">A LITTLE MORE CARE. A LITTLE LESS NOISE.</div>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="index.html" aria-label="Elora home">elora<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="shop-navigation"><span></span><span></span></button>
+    <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
+      <a href="index.html">Our world</a><a href="shop.html">Shop</a><a href="index.html#philosophy">Our philosophy</a>
+    </nav>
+    <a class="header-link bag-link" href="cart.html">YOUR BAG <span class="bag-count" aria-live="polite">0</span></a>
+  </header>
+
+  <main>
+    <section class="checkout-intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span> ALMOST YOURS</p>
+      <h1>Checkout<span>.</span></h1>
+      <p>A few details, then a final look at your selection.</p>
+    </section>
+
+    <section class="checkout-layout">
+      <form class="checkout-form" id="checkout-form">
+        <section class="checkout-form-section">
+          <p class="eyebrow">01 / YOUR DETAILS</p>
+          <h2>Contact information</h2>
+          <div class="checkout-fields two-columns">
+            <label>First name<input name="firstName" autocomplete="given-name" required></label>
+            <label>Last name<input name="lastName" autocomplete="family-name" required></label>
+            <label class="field-full">Email address<input name="email" type="email" autocomplete="email" required></label>
+            <label class="field-full">Phone number <span class="optional-label">OPTIONAL</span><input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+        </section>
+
+        <section class="checkout-form-section">
+          <p class="eyebrow">02 / WHERE TO</p>
+          <h2>Delivery address</h2>
+          <div class="checkout-fields two-columns">
+            <label class="field-full">Street address<input name="address" autocomplete="street-address" required></label>
+            <label>Postal code<input name="postalCode" autocomplete="postal-code" required></label>
+            <label>City<input name="city" autocomplete="address-level2" required></label>
+            <label class="field-full">Country
+              <select name="country" autocomplete="country-name" required>
+                <option value="Finland" selected>Finland</option>
+                <option value="Sweden">Sweden</option>
+                <option value="Norway">Norway</option>
+                <option value="Denmark">Denmark</option>
+                <option value="Estonia">Estonia</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+          <p class="checkout-helper">This demo does not arrange real delivery. Your address is used only to complete the form and is not saved with the demo order.</p>
+        </section>
+
+        <section class="checkout-form-section">
+          <p class="eyebrow">03 / PAYMENT</p>
+          <h2>A little demo detail</h2>
+          <div class="demo-payment-note">
+            <span class="demo-payment-icon" aria-hidden="true">✳</span>
+            <p><strong>No payment needed.</strong><br>This is a portfolio demonstration. No card details are requested, no payment is processed and no real order is submitted.</p>
+          </div>
+        </section>
+        <p class="checkout-error" id="checkout-error" role="alert" hidden></p>
+        <button class="button button-dark checkout-submit" type="submit">PLACE DEMO ORDER <span aria-hidden="true">↗</span></button>
+        <a class="checkout-back-link" href="cart.html">← RETURN TO YOUR BAG</a>
+      </form>
+
+      <aside class="checkout-summary">
+        <p class="eyebrow">YOUR SELECTION</p>
+        <h2>Order summary</h2>
+        <div id="checkout-items" class="checkout-items" aria-live="polite"></div>
+        <div class="checkout-summary-line"><span>Subtotal</span><strong id="checkout-subtotal">€0.00</strong></div>
+        <div class="checkout-summary-line"><span>Shipping</span><span>Not included</span></div>
+        <div class="checkout-summary-total"><span>Total before shipping</span><strong id="checkout-total">€0.00</strong></div>
+        <p class="checkout-summary-note">All prices shown are illustrative concept prices for this demo store.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="index.html">elora<span>.</span></a>
+    <p>Thoughtful skincare for the everyday.</p>
+    <div class="footer-links"><a href="index.html">Our world</a><a href="shop.html">Shop</a><a href="index.html#philosophy">Philosophy</a></div>
+    <span class="copyright">© <span id="year">2026</span> ELORA SKIN HOUSE</span>
+    <span class="footer-credit">A CONCEPT BY YAERN</span>
+  </footer>
+</body>
+</html>
