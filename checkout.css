@@ -1,0 +1,40 @@
+/* ELORA CHECKOUT */
+.checkout-intro{padding:90px var(--page-gutter) 58px;background:var(--paper)}
+.checkout-intro .eyebrow{color:#718674;margin-bottom:20px}
+.checkout-intro h1{margin:0;font:400 clamp(68px,8vw,108px)/.9 var(--serif);letter-spacing:-.06em}
+.checkout-intro h1 span{color:#819982}
+.checkout-intro>p:last-child{margin:20px 0 0;color:var(--muted);font-size:11px}
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.75fr);gap:clamp(35px,7vw,100px);padding:70px var(--page-gutter) 120px;align-items:start}
+.checkout-form-section{padding:0 0 38px;margin:0 0 38px;border-bottom:1px solid var(--line)}
+.checkout-form-section>.eyebrow,.checkout-summary>.eyebrow{margin:0 0 14px;color:#81927f;font-size:8px;letter-spacing:.16em}
+.checkout-form-section h2,.checkout-summary h2{margin:0 0 25px;font:400 34px/1 var(--serif)}
+.checkout-fields{display:grid;gap:18px}
+.checkout-fields.two-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checkout-fields label{display:flex;flex-direction:column;gap:8px;color:var(--ink);font-size:9px;font-weight:600;letter-spacing:.04em}
+.checkout-fields .field-full{grid-column:1/-1}
+.checkout-fields input,.checkout-fields select{width:100%;min-height:47px;padding:0 13px;border:1px solid var(--line);border-radius:0;background:#fffefa;color:var(--ink);font:400 11px Manrope,sans-serif;outline:none}
+.checkout-fields input:focus,.checkout-fields select:focus{border-color:#819982;box-shadow:0 0 0 2px rgba(129,153,130,.13)}
+.optional-label{color:#899589;font-size:7px;letter-spacing:.12em}
+.checkout-helper{margin:16px 0 0;color:var(--muted);font-size:8px;line-height:1.8}
+.demo-payment-note{display:flex;gap:16px;padding:20px;background:var(--paper)}
+.demo-payment-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(38,56,46,.2);border-radius:50%;color:#718674}
+.demo-payment-note p{margin:0;color:var(--muted);font-size:9px;line-height:1.9}
+.demo-payment-note strong{color:var(--ink);font-weight:700}
+.checkout-error{margin:0 0 16px;padding:13px 15px;background:#f5e8e3;color:#8b493b;font-size:9px;line-height:1.7}
+.checkout-submit{display:flex;width:100%;justify-content:center;align-items:center;gap:12px;border:0;cursor:pointer;font-size:8px}
+.checkout-submit:disabled{opacity:.6;cursor:wait}
+.checkout-back-link{display:inline-block;margin-top:22px;color:#718674;font-size:8px;font-weight:700;letter-spacing:.14em}
+.checkout-summary{position:sticky;top:25px;padding:28px;background:var(--paper)}
+.checkout-summary h2{margin-bottom:25px}
+.checkout-items{display:grid;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(38,56,46,.13)}
+.checkout-item{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:13px;align-items:center}
+.checkout-item img{width:65px;height:76px;object-fit:contain;background:rgba(255,255,255,.55)}
+.checkout-item-name{margin:0 0 6px;font:400 19px/1.1 var(--serif)}
+.checkout-item-meta{margin:0;color:var(--muted);font-size:8px}
+.checkout-item-price{font-size:9px}
+.checkout-summary-line,.checkout-summary-total{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid rgba(38,56,46,.13);font-size:9px}
+.checkout-summary-line span:last-child{color:var(--muted)}
+.checkout-summary-total{margin-top:7px;padding:18px 0;border:0;font-size:10px}
+.checkout-summary-note{margin:8px 0 0;color:var(--muted);font-size:8px;line-height:1.8}
+@media(max-width:850px){.checkout-layout{grid-template-columns:1fr;gap:45px}.checkout-summary{position:static;grid-row:1}}
+@media(max-width:560px){.checkout-intro{padding:72px var(--page-gutter) 45px}.checkout-layout{padding-top:45px;padding-bottom:85px}.checkout-form-section h2,.checkout-summary h2{font-size:30px}.checkout-fields.two-columns{grid-template-columns:1fr}.checkout-fields .field-full{grid-column:auto}.checkout-summary{padding:22px}.checkout-item{grid-template-columns:58px minmax(0,1fr) auto}.checkout-item img{width:58px;height:68px}}
