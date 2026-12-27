@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ed">
+  <meta name="description" content="Your ELORA Skin House demo order summary.">
+  <title>Order Confirmation | ELORA Skin House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="confirmation.css">
+  <script src="confirmation.js" defer></script>
+</head>
+<body class="shop-page confirmation-page">
+  <div class="announcement-bar">A LITTLE MORE CARE. A LITTLE LESS NOISE.</div>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="index.html" aria-label="Elora home">elora<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="shop-navigation"><span></span><span></span></button>
+    <nav class="main-nav" id="shop-navigation" aria-label="Main navigation">
+      <a href="index.html">Our world</a><a href="shop.html">Shop</a><a href="index.html#philosophy">Our philosophy</a>
+    </nav>
+    <a class="header-link bag-link" href="cart.html">YOUR BAG <span class="bag-count" aria-live="polite">0</span></a>
+  </header>
+
+  <main class="confirmation-main">
+    <section class="confirmation-card">
+      <span class="confirmation-symbol" aria-hidden="true">✓</span>
+      <p class="eyebrow">THANK YOU FOR EXPLORING ELORA</p>
+      <h1>Your demo order<br><em>is complete.</em></h1>
+      <p class="confirmation-lead">A little moment for your everyday ritual.</p>
+      <div class="confirmation-demo-alert">
+        <strong>This was a demonstration only.</strong>
+        <span>No real order was placed, no payment was taken and nothing will be shipped.</span>
+      </div>
+      <div class="confirmation-reference">
+        <span>DEMO REFERENCE</span>
+        <strong id="confirmation-reference">EL-00000000</strong>
+      </div>
+      <div class="confirmation-order">
+        <div class="confirmation-order-heading"><h2>Your selection</h2><span id="confirmation-date"></span></div>
+        <div id="confirmation-items"></div>
+        <div class="confirmation-total"><span>Demo total before shipping</span><strong id="confirmation-total">€0.00</strong></div>
+      </div>
+      <a class="button button-dark confirmation-home" href="shop.html">BACK TO THE COLLECTION <span aria-hidden="true">↗</span></a>
+      <a class="confirmation-world-link" href="index.html">DISCOVER THE ELORA WORLD</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="index.html">elora<span>.</span></a>
+    <p>Thoughtful skincare for the everyday.</p>
+    <div class="footer-links"><a href="index.html">Our world</a><a href="shop.html">Shop</a><a href="index.html#philosophy">Philosophy</a></div>
+    <span class="copyright">© <span id="year">2026</span> ELORA SKIN HOUSE</span>
+    <span class="footer-credit">A CONCEPT BY YAERN</span>
+  </footer>
+</body>
+</html>
