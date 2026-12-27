@@ -58,6 +58,7 @@
     });
     nav.querySelectorAll("a").forEach(link => link.addEventListener("click",() => {
       menuToggle.setAttribute("aria-expanded","false");
+      menuToggle.setAttribute("aria-label","Open navigation");
       nav.classList.remove("is-open");
     }));
   }
