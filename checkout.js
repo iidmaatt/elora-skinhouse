@@ -63,10 +63,58 @@
     }));
   }
 
+  const clearFieldError = field => {
+    field.removeAttribute("aria-invalid");
+    const label = field.closest("label");
+    if (!label) return;
+    label.classList.remove("has-error");
+    const message = label.querySelector(".field-error");
+    if (message) message.remove();
+  };
+
+  const showFieldError = (field,message) => {
+    const label = field.closest("label");
+    if (!label) return;
+    field.setAttribute("aria-invalid","true");
+    label.classList.add("has-error");
+    let note = label.querySelector(".field-error");
+    if (!note) {
+      note = document.createElement("span");
+      note.className = "field-error";
+      label.append(note);
+    }
+    note.textContent = message;
+  };
+
+  form.querySelectorAll("input[required], select[required]").forEach(field => {
+    field.addEventListener("input",() => {
+      if (field.checkValidity()) clearFieldError(field);
+    });
+    field.addEventListener("change",() => {
+      if (field.checkValidity()) clearFieldError(field);
+    });
+  });
+
   form.addEventListener("submit",event => {
     event.preventDefault();
     error.hidden = true;
-    if (!form.reportValidity()) return;
+    const requiredFields = [...form.querySelectorAll("input[required], select[required]")];
+    let firstInvalid = null;
+    requiredFields.forEach(field => {
+      if (!field.checkValidity()) {
+        const message = field.validity.typeMismatch && field.type === "email"
+          ? "Please enter a valid email address."
+          : "Please complete this field.";
+        showFieldError(field,message);
+        if (!firstInvalid) firstInvalid = field;
+      } else {
+        clearFieldError(field);
+      }
+    });
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
     const latestCart = readCart();
     if (!latestCart.length) {
       window.location.href = "cart.html";
