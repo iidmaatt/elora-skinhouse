@@ -5,7 +5,7 @@ const eloraProducts = {
     id: "cleanser",
     name: "The Gentle Cleanser",
     category: "01 / CLEANSE",
-    image: "elora-cleanser.png",
+    image: "elora-cleanser2.png",
     price: 28,
     description: "A considered beginning to your everyday skincare ritual.",
     longDescription: "A gentle first step in the Elora collection. Designed as the opening moment of a simple, considered skincare routine.",
