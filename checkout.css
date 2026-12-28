@@ -55,3 +55,12 @@
   letter-spacing:0;
   line-height:1.5;
 }
+
+/* Keep invalid fields clearly red even while they are focused */
+.checkout-fields input[aria-invalid="true"]:focus,
+.checkout-fields select[aria-invalid="true"]:focus {
+  border-color: #b65345;
+  box-shadow: 0 0 0 2px rgba(182, 83, 69, .2);
+  background: #fff4f1;
+  outline: none;
+}
