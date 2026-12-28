@@ -403,3 +403,7 @@ h1 em, h2 em { font-weight: 400; color: #718674; }
   .ritual-image[data-ritual-visual="treat"] { object-position: center 60%; }
   .ritual-image[data-ritual-visual="nourish"] { object-position: center 30%; }
 }
+
+
+/* Direct path from the homepage collection to the shop */
+.product-shop-link { margin-top: 17px; }
