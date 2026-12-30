@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ed">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio Admin | ELORA Skin House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="admin-wordmark" href="index.html">elora<span>.</span></a>
+    <div class="admin-header-label">STUDIO ADMIN <span> / </span> PRIVATE AREA</div>
+    <a class="admin-store-link" href="shop.html">VIEW STORE ↗</a>
+  </header>
+
+  <main class="admin-main">
+    <section class="login-panel" id="login-panel">
+      <p class="admin-eyebrow">ELORA SKIN HOUSE · PRIVATE ACCESS</p>
+      <h1>Welcome <em>back.</em></h1>
+      <p class="login-intro">Sign in to manage your store.</p>
+      <form id="login-form" class="admin-form">
+        <label for="admin-email">Email address</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" required>
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="admin-button" type="submit" id="login-button">Sign in <span>↗</span></button>
+        <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="login-footnote">Access is limited to authorised Elora store administrators.</p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-top">
+        <div>
+          <p class="admin-eyebrow">ELORA SKIN HOUSE · OVERVIEW</p>
+          <h1>Your store <em>at a glance.</em></h1>
+          <p class="dashboard-subtitle" id="signed-in-as"></p>
+        </div>
+        <button class="sign-out-button" type="button" id="sign-out-button">Sign out ↗</button>
+      </div>
+
+      <div class="dashboard-stats">
+        <article class="stat-card"><span>ACTIVE PRODUCTS</span><strong id="active-product-count">—</strong><small>Available in the store</small></article>
+        <article class="stat-card"><span>ALL PRODUCTS</span><strong id="all-product-count">—</strong><small>Including hidden products</small></article>
+        <article class="stat-card"><span>LOW STOCK</span><strong id="low-stock-count">—</strong><small>Five units or fewer</small></article>
+      </div>
+
+      <section class="admin-products-section">
+        <div class="section-heading">
+          <div><p class="admin-eyebrow">YOUR CATALOGUE</p><h2>Products<span>.</span></h2></div>
+          <button class="refresh-button" type="button" id="refresh-products">Refresh ↻</button>
+        </div>
+        <p class="dashboard-notice" id="dashboard-message" role="status" aria-live="polite">Loading products from Supabase…</p>
+        <div class="product-table-wrap">
+          <table class="product-table">
+            <thead><tr><th>PRODUCT</th><th>PRICE</th><th>STOCK</th><th>STATUS</th></tr></thead>
+            <tbody id="products-table-body">
+              <tr><td colspan="4" class="table-empty">Connecting to your product catalogue…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="dashboard-footnote">This is the first admin build. Product editing and order management will be added in the next steps.</p>
+    </section>
+  </main>
+
+  <footer class="admin-footer"><span>ELORA SKIN HOUSE</span><span>A PRIVATE STORE WORKSPACE · CONCEPT BY YAERN</span></footer>
+</body>
+</html>
