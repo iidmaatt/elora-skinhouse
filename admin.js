@@ -162,7 +162,7 @@ loginForm.addEventListener("submit", async (event) => {
   } catch (adminError) {
     console.error(adminError);
     await supabaseClient.auth.signOut();
-    showLogin("Could not verify administrator access. Check the admin_users setup.");
+    showLogin("Admin check failed: " + (adminError?.message || "Unknown error. Check the browser console."));
   }
 
   setLoginBusy(false);
@@ -199,7 +199,7 @@ async function initialiseAdmin() {
     } catch (adminError) {
       console.error(adminError);
       await supabaseClient.auth.signOut();
-      showLogin("Could not verify administrator access. Check the admin_users setup.");
+      showLogin("Admin check failed: " + (adminError?.message || "Unknown error. Check the browser console."));
     }
   }
 }
